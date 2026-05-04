@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;  // ← Для валидации
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Server.Models;
 
@@ -9,25 +9,20 @@ public class TaskDto
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
 
-    // 🔍 ВАЛИДАЦИЯ: Название обязательно, от 1 до 200 символов
     [Required(ErrorMessage = "Название задачи обязательно")]
-    [StringLength(200, MinimumLength = 1, ErrorMessage = "Название должно быть от 1 до 200 символов")]
+    [StringLength(200, MinimumLength = 1, ErrorMessage = "Название от 1 до 200 символов")]
     public string Title { get; set; } = "";
 
     public string Description { get; set; } = "";
 
-    // 🔍 ВАЛИДАЦИЯ: Приоритет должен быть одним из значений enum
-    [RegularExpression("^(LOW|MEDIUM|HIGH)$", ErrorMessage = "Недопустимый приоритет")]
+    // ✅ Убрали RegularExpression — enum валидируется автоматически
     public Priority Priority { get; set; } = Priority.MEDIUM;
 
-    // 🔍 ВАЛИДАЦИЯ: Дата не может быть отрицательной
     [Range(0, long.MaxValue, ErrorMessage = "Некорректная дата")]
     public long PlannedStart { get; set; }
 
     public TaskState State { get; set; } = TaskState.PLANNED;
     public string? Owner { get; set; }
-    
-    // Для корзины
     public bool IsDeleted { get; set; } = false;
 }
 

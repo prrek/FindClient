@@ -6,7 +6,6 @@ using Server.Data;
 using Microsoft.EntityFrameworkCore;
 using Serilog;  // ← Для логирования
 
-// 🔧 ИНИЦИАЛИЗАЦИЯ SERILOG (ДО builder)
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
     .WriteTo.File("logs/server-.txt", rollingInterval: RollingInterval.Day)
@@ -16,11 +15,9 @@ try
 {
     Log.Information("Запуск сервера...");
     var builder = WebApplication.CreateBuilder(args);
-    
-    // 🔧 ПОДКЛЮЧЕНИЕ SERILOG
+
     builder.Host.UseSerilog();
 
-    // 🔐 JWT CONFIGURATION
     var secretKey = "my_super_secret_key_csharp_12345";
 
     builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -40,14 +37,11 @@ try
 
     builder.Services.AddAuthorization();
 
-    // 🗄️ БАЗА ДАННЫХ
     builder.Services.AddDbContext<AppDbContext>(options =>
         options.UseSqlite("Data Source=tasks.db"));
 
-    // 🎮 КОНТРОЛЛЕРЫ
     builder.Services.AddControllers();
 
-    // 📚 SWAGGER
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen(c =>
     {
@@ -78,7 +72,6 @@ try
         });
     });
 
-    // 🚀 CORS
     builder.Services.AddCors(options =>
     {
         options.AddPolicy("AllowAll", policy =>
@@ -87,7 +80,6 @@ try
 
     var app = builder.Build();
 
-    // 🔄 MIDDLEWARE
     if (app.Environment.IsDevelopment())
     {
         app.UseSwagger();
@@ -99,7 +91,7 @@ try
     app.UseAuthorization();
     app.MapControllers();
 
-    // 🗄️ ИНИЦИАЛИЗАЦИЯ БАЗЫ
+
     using (var scope = app.Services.CreateScope())
     {
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
