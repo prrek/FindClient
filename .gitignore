@@ -1,0 +1,21 @@
+﻿# === BUILD (Не коммитим скомпилированные файлы) ===
+[Bb]in/
+[Oo]bj/
+*.dll
+*.exe
+*.pdb
+
+# === DATABASE & LOGS (Не коммитим базу и логи) ===
+Server/tasks.db
+Server/tasks.db-shm
+Server/tasks.db-wal
+Server/logs/
+
+# === IDE (Настройки редактора) ===
+.vs/
+.idea/
+*.suo
+*.user
+
+# === SECRETS (Секреты) ===
+appsettings.Development.json
