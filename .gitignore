@@ -19,3 +19,14 @@ Server/logs/
 
 # === SECRETS (Секреты) ===
 appsettings.Development.json
+
+# Test databases
+test-tasks.db
+test-tasks.db-shm
+test-tasks.db-wal
+
+# Test results
+TestResults/
+*.trx
+coverage.cobertura.xml
+coverage.json
